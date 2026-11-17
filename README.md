@@ -1,56 +1,62 @@
 # GameCards frontend
 
-React 18, TypeScript, and Vite client for the local GameCards two-player duel application.
+React 18, TypeScript and Vite client for a two-player fantasy card-battle game. Players choose cards; the Java backend resolves the duels.
 
-## Run locally
+## Requirements and backend
 
-Use Node.js (20.11.1 tested) and npm 9+ (10.4.0 tested); npm 6 cannot install this lockfile reliably. See the shared macOS guide for toolchain selection. Node 20 is an EOL reproduction baseline, not a production recommendation.
+Use Node.js 24 LTS and npm 9+. Verification used Node 24.22.3 and npm 10.4.0. Check out this repository beside the Java backend as `gamecards-frontend-typescript` and `GameCards`.
 
-Start PostgreSQL and the Spring backend from the sibling `GameCards` repository first. Then:
+The backend requires Java 17, PostgreSQL and Gradle Wrapper. With Docker running, start it in another terminal:
 
-```bash
-npm ci
-npm run dev
+```sh
+cd ../GameCards
+./scripts/start-db.sh
+./scripts/start-backend.sh
 ```
 
-Open `http://localhost:5173`. Runtime endpoints come from `.env` (optional) or these local defaults:
+The default development database is `gamecards`, with user/password `gamecards`/`gamecards`, on `127.0.0.1:5433`. The [backend README](../GameCards/README.md) documents safe overrides and an existing-PostgreSQL alternative. Its local profile seeds data and updates the schema.
+
+## Start the client
+
+From this repository:
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [GameCards](http://127.0.0.1:5173). Backend liveness is at [ping](http://localhost:8080/ping).
+
+The optional ignored `.env` may override the defaults:
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:8080
 VITE_WS_BASE_URL=http://localhost:8080
 ```
 
-Copy `.env.example` to `.env` to override them. Do not append `/api` or `/ws`; the client adds endpoint paths.
+Use origin URLs without `/api` or `/ws`. The client adds those paths and connects to `/ws/websocket`. Vite variables are public client configuration; never place secrets in them. Restart Vite after changing the file.
+
+## Play with two local clients
+
+Open two browser profiles, register separate accounts and log in. Press **Find Game** in both windows, then choose distinct heroes sequentially. Each round, select and confirm one offered card within 30 seconds. Combat is automatic. A match ends when a player loses all five match lives.
+
+Keep the backend running throughout the match and avoid renaming accounts mid-game. Browser reconnection does not imply recovery after a backend restart.
 
 ## Validate
 
-```bash
-npm ci
+```sh
 npm run lint
 npm test
 npm run build
 ```
 
-The complete architecture, Docker setup, environment-variable reference, two-user test flow, database reset instructions, and troubleshooting guide are in the backend repository's `docs/LOCAL_DEVELOPMENT.md` and documentation index.
+`npm run preview -- --host 127.0.0.1 --port 5173 --strictPort` serves the generated `dist` bundle locally after a build. The normal development server and preview cannot use that port simultaneously.
 
-## Engineering audit (2026-11-02–03)
+## Troubleshooting
 
-Shared documentation is maintained in the sibling backend repository:
+- Installation fails: check the Node/npm versions; the lockfile needs npm 9+.
+- Requests fail: confirm the backend is running and the Vite base URLs match its origin.
+- WebSocket or CORS error: add the frontend origin to backend `APP_CORS_ALLOWED_ORIGINS`, then restart the affected service.
+- Two tabs act as one user: use separate browser profiles because authentication uses localStorage.
 
-- [Documentation index](../GameCards/docs/README.md)
-- [Current state and verification](../GameCards/docs/PROJECT_STATE.md)
-- [Version comparison](../GameCards/docs/VERSION_COMPARISON.md)
-- [Architecture and API](../GameCards/docs/ARCHITECTURE.md)
-- [Game mechanics and complete catalog](../GameCards/docs/GAME_MECHANICS.md)
-- [macOS setup](../GameCards/docs/LOCAL_DEVELOPMENT.md)
-- [Deployment preparation](../GameCards/docs/DEPLOYMENT.md)
-- [Prioritized roadmap](../GameCards/docs/DEVELOPMENT_ROADMAP.md)
-- [Code reading guide](../GameCards/docs/CODE_READING_GUIDE.md)
-
-These relative links work in the documented sibling checkout. On GitHub, open
-[the backend docs directory](https://github.com/s23245/GameCards/tree/main/docs)
-after you review and commit the audit; this audit has not been committed or pushed.
-
-The added Dockerfile builds static assets into a Caddy image. Supply both Vite URL
-build arguments, and use the backend's deployment example for routing and TLS.
-It is a preparation artifact, not a deployment or a claim of production readiness.
+The [shared verification record](../GameCards/docs/TECHNICAL_VERIFICATION.md) lists actual results and known limitations. The [editable thesis](../GameCards/docs/GameCards_Thesis_Editable.docx) is in the backend repository. These links assume the sibling checkout described above. Docker/Amplify files are historical deployment preparation, not evidence of a live public service.

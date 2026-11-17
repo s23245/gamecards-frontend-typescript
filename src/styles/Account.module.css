@@ -1,91 +1,13 @@
-.accountContainer {
-    width: 100vw;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: url('/assets/images/background/new_back3.0-transformed.png') no-repeat center center fixed;
-    background-size: cover;
-    font-weight: bold;
-}
-
-.accountContent {
-    width: 90%;
-    max-width: 500px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 30px;
-    border-radius: 10px;
-    margin-top: 50px;
-    color: #fff;
-    text-align: center;
-}
-
-.accountContent h2 {
-    margin-bottom: 30px;
-    color: rgb(84, 154, 159);
-}
-
-.accountContent p {
-    font-size: 18px;
-    margin-bottom: 15px;
-}
-
-.form-label {
-    color: #fff;
-    font-size: 18px;
-}
-
-.form-control {
-    background-color: #333;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    margin-bottom: 15px;
-}
-
-.form-control:disabled {
-    background-color: #555;
-}
-
-.editButton, .logoutButton {
-    font-size: 18px;
-    padding: 10px 20px;
-    margin: 10px 5px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.editButton {
-    background-color: rgba(159, 126, 103,0.9);
-    color:  rgb(253, 239, 192);
-}
-
-.editButton:hover {
-    background-color: rgb(145, 97, 47);
-}
-
-.logoutButton {
-    background-color: #e74c3c;
-    color: #fff;
-}
-
-.logoutButton:hover {
-    background-color: #c0392b;
-}
-
-.updateButton {
-    background-color: #27ae60;
-    color: #fff;
-    width: 100%;
-}
-
-.updateButton:hover {
-    background-color: #1e8449;
-}
-
-.message {
-    font-size: 16px;
-    margin-top: 20px;
-    color: #FFD700;
-}
+.accountContainer { min-height: 100vh; background: linear-gradient(#101617a8, #101617cf), url('/assets/images/gothic/citadel.webp') center / cover fixed; }
+.accountContent { composes: authPanel from './Theme.module.css'; width: min(520px, calc(100% - 40px)); margin: 64px auto; padding: 40px; }
+.accountContent h2 { font-size: 28px; }
+.accountContent p { color: var(--gc-muted); line-height: 1.7; overflow-wrap: anywhere; }
+.accountContent :global(.form-control):disabled { color: #b9b3a3; background: #202626; }
+.editButton { composes: primaryButton from './Theme.module.css'; }
+.logoutButton { composes: primaryButton from './Theme.module.css'; }
+.updateButton { composes: primaryButton from './Theme.module.css'; }
+.editButton, .logoutButton, .updateButton { margin: 16px 10px 0 0; font-size: 15px; }
+.editButton { background: linear-gradient(#35382e, #202621); }
+.updateButton { width: 100%; }
+.message { font-size: 13px; margin: 20px 0 0; color: var(--gc-gold) !important; }
+@media (max-width: 600px) { .accountContent { padding: 28px 24px; margin-top: 36px; } }

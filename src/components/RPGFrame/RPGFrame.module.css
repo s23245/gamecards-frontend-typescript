@@ -1,0 +1,65 @@
+.forged {
+    --frame-width: 22px;
+    --frame-surface: linear-gradient(135deg, #262b27ef, #10191af2);
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: transparent;
+    filter: drop-shadow(0 9px 12px #0007);
+}
+.forged::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--frame-width) solid transparent;
+    border-image: url('/assets/images/gothic/forged-frame.svg') 48 / var(--frame-width) stretch;
+    pointer-events: none;
+    z-index: 2;
+}
+.forged::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    background: var(--frame-surface), url('/assets/images/background/dirty_old_shirt.png');
+    box-shadow: inset 0 0 25px #0009;
+    pointer-events: none;
+    z-index: -1;
+}
+.nameplate {
+    --frame-width: 12px;
+    composes: forged;
+    --frame-surface: linear-gradient(#45473b, #202923 55%, #171e1c);
+    padding: 10px 17px;
+    text-align: center;
+    color: #e9d6af;
+    font-family: var(--gc-heading);
+    text-shadow: 0 2px 1px #060d0e;
+}
+.record {
+    composes: forged;
+    --frame-width: 18px;
+    --frame-surface: linear-gradient(110deg, #352a20e8, #211e18ed);
+    padding: 26px;
+}
+.parchment {
+    composes: record;
+    --frame-surface: url('/assets/images/gothic/parchment-grain.webp');
+    color: #352a1d;
+}
+.parchment::after { box-shadow: inset 0 0 25px #704b3280; }
+.action {
+    composes: forged;
+    --frame-surface: var(--gc-action);
+    min-height: 54px;
+    padding: 15px 26px;
+    color: #fff0ce;
+    font: 600 17px var(--gc-heading);
+    text-shadow: 0 1px 2px #180b0d;
+    cursor: pointer;
+    transition: filter 150ms ease, transform 150ms ease;
+}
+.action:hover:not(:disabled) { --frame-surface: var(--gc-action-hover); filter: drop-shadow(0 8px 14px #0009); }
+.action:active:not(:disabled) { transform: translateY(1px); }
+.action:disabled { --frame-surface: var(--gc-action-disabled); color: #c0ad92; opacity: .68; cursor: not-allowed; }
+.action:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

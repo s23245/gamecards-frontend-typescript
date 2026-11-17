@@ -1,51 +1,79 @@
 .musicPlayer {
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
-    background-color: rgba(25, 25, 23, 0);
-    border-radius: 45%;
+    position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 45; color: var(--gc-paper);
+}
+.musicPlayer button { color: inherit; cursor: pointer; }
+.musicPlayer button:focus-visible, .musicPlayer input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--gc-bronze); background: radial-gradient(at 35% 23%, #3c4036, #17201f 70%);
+    box-shadow: inset 0 0 0 3px #161e1d, inset 0 0 0 4px #60553e, 0 3px 10px #0009;
+}
+.toggle svg { color: #e8c999; }
+.toggle:hover, .toggle[aria-expanded="true"] { border-color: var(--gc-gold); }
+.audioPanel {
+    position: absolute; right: 0; bottom: calc(100% + 8px); width: min(260px, calc(100vw - 24px));
+    max-height: calc(100dvh - 78px); overflow-y: auto; padding: 14px 16px; background: #19201f;
+    border: 1px solid var(--gc-bronze); box-shadow: inset 0 0 0 3px #111716, 0 6px 24px #0009;
+}
+.audioPanel header { border-bottom: 1px solid var(--gc-line); padding-bottom: 8px; }
+.audioPanel header span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--gc-gold); }
+.audioPanel h2 { margin: 3px 0 0; font: 18px var(--gc-heading); }
+.transportControls {
     display: flex;
     align-items: center;
-    z-index: 1;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 0 9px;
 }
 
-.controls {
-    display: flex;
+.transportControls button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(226,211,174,0.18);
+    background: rgba(255,255,255,0.035);
+}
+
+.transportControls button:hover { border-color: var(--gc-bronze); color: var(--gc-gold); }
+.transportControls button[aria-pressed="true"] { border-color: var(--gc-teal); color: #77c1bc; }
+
+.progressControl { display: grid; gap: 3px; }
+.progressControl > div { display: flex; justify-content: space-between; color: #8f8a7c; font-size: 12px; }
+
+.musicPlayer input[type="range"] {
+    width: 100%;
+    height: 20px;
+    accent-color: var(--gc-teal);
+    cursor: pointer;
+}
+
+.volumeControl {
+    display: grid;
+    grid-template-columns: 48px 1fr 34px;
     align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+    color: #b7b09f;
+    font-size: 12px;
 }
 
-.controlButton {
-    background: rgb(84, 154, 159);
-    border: none;
-    border-radius: 30%;
-    color: rgb(253, 239, 192);
-    font-size: 20px;
-    margin-right: 5px;
-    cursor: pointer;
-}
-.controlButton:hover
-{
-    background: rgb(70, 110, 112);
-}
-.volumeSlider
-{
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100px;
-    height: 8px;
-    background: rgba(84, 154, 159, 0.4); /* Custom track color */
-    border-radius: 5px;
-    outline: none;
-    margin-right: 10px;
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
-.volumeSlider:hover
-{
-    background: rgba(70, 110, 112, 0.6);
-}
-.volumeSlider::-webkit-slider-thumb:hover
-{
-    background: rgb(70, 110, 112);
-}
+.volumeControl strong { color: var(--gc-paper); font-size: 12px; text-align: right; }
+.audioPanel p { margin: 10px 0 0; color: var(--gc-gold); font-size: 12px; }
 
+
+@media (min-width: 1051px) and (max-width: 1500px) {
+    .duelPlayer .audioPanel { width: 232px; }
+}
+/* Reserve space for stacked hands and for an open panel on smaller screens. */
+@media (max-width: 1050px) {
+    :global(#root):has(> :is(.duelPlayer, .expanded)) { display: grid; min-height: 0; height: 100dvh; grid-template-rows: minmax(0, 1fr) auto; }
+    :global(#root):has(> :is(.duelPlayer, .expanded)) > :not(.musicPlayer) { grid-row: 1; position: relative; min-height: 0; overflow-y: auto; }
+    .duelPlayer, .expanded {
+        grid-row: 2; position: static; display: flex; flex-direction: column-reverse; align-items: flex-end;
+        gap: 4px; padding: 3px max(9px, env(safe-area-inset-right)) max(3px, env(safe-area-inset-bottom));
+        background: #131b1b; border-top: 1px solid var(--gc-line);
+    }
+    .musicPlayer .audioPanel { position: static; max-height: 35dvh; }
+}

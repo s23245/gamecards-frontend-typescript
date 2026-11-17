@@ -1,73 +1,18 @@
-/* Main bounce animation */
-@keyframes logoBounce {
-    0%,
-    100% {
-        transform: scale(1.1) translateY(0);
-    }
-    50% {
-        transform: scale(1.15) translateY(-5px);
-    }
-}
-
-/* Hover animation for a pulsing effect */
-@keyframes logoPulse {
-    0%,
-    100% {
-        transform: scale(1.1) translateY(0);
-    }
-    50% {
-        transform: scale(1.2) translateY(-2px);
-    }
-}
-
 .navbar {
-    width: 100%;
-    background-color: rgba(159, 126, 103, 0.8);
-    z-index: 1;
-    padding: 10px 20px;
+    min-height: 72px; padding: 0 clamp(12px, 2.4vw, 36px); display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; position: relative; z-index: 20;
+    border-bottom: 1px solid #7b674465; background: linear-gradient(#1b2221f5, #101617f2);
+    box-shadow: 0 5px 20px #0004;
 }
-
-.navbar-brand {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.navbarLogo {
-    width: 250px;
-    height: auto;
-    transform: scale(1.1);
-    z-index: 3;
-    animation: logoBounce 5s ease-in-out infinite; /* Default animation */
-    transition: transform 5s ease; /* Smooth transition on hover */
-}
-
-/* Hover effect */
-.navbarLogo:hover {
-    animation: logoPulse 1s ease-in-out; /* Quick pulse effect on hover */
-}
-
-.navLink {
-    color: rgb(253, 239, 192) !important;
-    font-size: 1.4em!important;
-    padding:15px!important;
-    margin-right: 20px;
-    margin-left: 20px;
-    border-radius: 5%;
-}
-
-.navLink:hover {
-    color: #ffffff !important;
-    background:rgba(59, 17, 15,0.8);
-    transform: scale(1.05);
-}
-
-@media (max-width: 991px) {
-    /* Adjust navLink styling for smaller screens if necessary */
-    .navLink {
-        text-align: center;
-        padding: 10px;
-    }
+.brandLink { flex: none; width: clamp(126px, 16vw, 216px); display: block; }
+.brandLink img { width: 100%; transition: transform 190ms ease, filter 190ms ease; }
+.brandLink:hover img, .brandLink:focus-visible img { transform: scale(1.035); filter: drop-shadow(0 0 7px #b797596e); }
+.brandLink:focus-visible, .navLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.account { min-width: 0; display: flex; align-items: center; gap: clamp(7px, 1.2vw, 20px); }
+.username { min-width: 0; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d6c4a4; font: 15px var(--gc-heading); }
+.navLink { flex: none; padding: 10px 14px; border: 1px solid var(--gc-line); color: var(--gc-paper); background: #252822; font: 15px var(--gc-heading); text-decoration: none; }
+.navLink:hover { color: var(--gc-paper); border-color: var(--gc-bronze); background: #38382b; }
+@media (prefers-reduced-motion: reduce) {
+    .brandLink img { transition: none; }
+    .brandLink:hover img, .brandLink:focus-visible img { transform: none; }
 }

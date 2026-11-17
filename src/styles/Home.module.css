@@ -1,134 +1,14 @@
-.homeContainer {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    background: url('/assets/images/background/new_back3.0-transformed.png') no-repeat center center fixed;
-    background-size: cover;
-}
-
-/* Animated and more visible text styling */
-@keyframes textZoomIn {
-    0% {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-    50% {
-        opacity: 0.5;
-        transform: scale(1.05);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
+.homeContainer { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(90deg, #0a1112a6, #0d141538 43%, transparent 68%), url('/assets/images/gothic/gamecards-home-background.png') center / cover; color: var(--gc-paper); }
 
 .homeContent {
-    text-align: center;
-    width: 100%;
-    max-width: 700px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 5%;
-    z-index: 1;
-    position: relative;
-    animation: textZoomIn 1.5s ease forwards;
-    animation-delay: 0.5s;
+  width: min(1600px, calc(100% - clamp(40px, 9vw, 160px))); margin: auto; padding: 32px 0 62px;
+  display: grid; grid-template-columns: min(100%, 45vw, 66vh, 610px);
+  justify-items: center; gap: clamp(18px, 3vh, 36px);
 }
-
-.homeTitle {
-    font-size: 3.5em;
-    font-weight: bold;
-    margin-bottom: 20px;
-    color: #fff;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-    opacity: 0;
-    animation: textZoomIn 1.5s ease forwards;
-    animation-delay: 0.8s;
-}
-
-.homeDescription
-{
-    background-color: rgba(159, 126, 103, 0.9);
-    border-bottom: 2px solid rgb(145, 97, 47);
-    border-top: 2px solid rgb(145, 97, 47);
-    border-radius: 5px;
-    width: 100%;
-    padding: 10px;
-    font-size: 1.4em;
-    margin-bottom: 50px;
-    font-weight: bold;
-    color: #ddd;
-    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    animation: textZoomIn 1.5s ease forwards;
-    animation-delay: 1.2s;
-}
-
-/* Redesigned input and button styling */
-.usernameInput {
-    width: 80%;
-    max-width: 500px;
-    font-size: 1.2em;
-    padding: 15px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid rgb(70, 110, 112);
-    border-top: 2px solid rgb(70, 110, 112);
-    border-right: none;
-    border-left: none;
-    border-radius: 5px;
-    background-color: rgba(84, 154, 159, 0.9);
-    color: rgb(253, 239, 192);
-    text-align: center;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.usernameInput:hover {
-    color: rgb(253, 239, 192);
-    font-weight: bold;
-    opacity: 1;
-}
-
-.usernameInput:focus {
-    background-color: rgb(70, 110, 112);
-    border-color: rgb(59, 17, 15);
-    color:rgb(253, 239, 192);
-    outline: none;
-}
-
-.searchButton {
-    font-size: 1.2em;
-    font-weight: bold;
-    padding: 15px 30px;
-    border-radius: 5px;
-    border: none;
-    background-color: rgb(159, 126, 103);
-    color: rgb(253, 239, 192);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.searchButton:hover {
-    background-color: rgb(56, 17, 16);
-    transform: scale(1.05);
-}
-
-.searchButton:active {
-    transform: scale(0.98);
-}
-
-.searchMessage {
-    font-size: 1.2em;
-    margin-top: 20px;
-    font-weight: bold;
-    color: #fff;
-    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    animation: textZoomIn 1s ease forwards;
-    animation-delay: 1.5s;
+.homeTitle { width: 100%; margin: 0; filter: drop-shadow(0 8px 14px #0c0c0d70); }
+.searchButton { composes: primaryButton from './Theme.module.css'; width: min(100%, 280px); min-height: 56px; font-size: 19px; }
+.searchMessage { margin: 0; padding: 6px 12px; color: var(--gc-paper); background: #111818df; text-align: center; }
+@media (max-width: 700px) {
+  .homeContainer { background-position: 60% center; }
+  .homeContent { grid-template-columns: min(100%, 440px); justify-content: center; }
 }

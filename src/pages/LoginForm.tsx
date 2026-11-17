@@ -1,3 +1,5 @@
+import Brand from '../components/Brand/Brand';
+import theme from '../styles/Theme.module.css';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import styles from '../styles/LoginForm.module.css';
@@ -32,7 +34,10 @@ const LoginForm = () => {
 
     return (
         <div className={styles.loginContainer}>
+            <header className={theme.authHeader}><Link to="/" aria-label="GameCards home"><Brand compact /></Link></header>
+            <div className={theme.authIntro}><h1>The citadel awaits.</h1><p>Return to the arena. Choose your champion and let your next card shape the battle.</p></div>
             <form onSubmit={handleSubmit} className={styles.loginForm}>
+                <div className={theme.formEyebrow}>Enter the gates</div>
                 <h2>Login</h2>
                 <div className="mb-3">
                     <label htmlFor="login-username" className="form-label">Username</label>
@@ -44,7 +49,7 @@ const LoginForm = () => {
                     <input id="login-password" type="password" className="form-control" value={password}
                            onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />
                 </div>
-                <button type="submit" className="btn btn-primary w-100" disabled={submitting}>
+                <button type="submit" className={styles.submitButton} disabled={submitting}>
                     {submitting ? 'Logging in…' : 'Login'}
                 </button>
                 {errorMessage && <p role="alert" className="text-danger text-center mt-3">{errorMessage}</p>}

@@ -6,6 +6,7 @@ import type { GameSessionData, Hero } from '../Interfaces';
 import { getErrorMessage } from '../../api/client';
 import { getGameSession, selectHero } from '../../services/GameService';
 import { getStoredToken, getTokenUsername } from '../../auth/token';
+import { FaBolt, FaHeart, FaShieldAlt, FaTachometerAlt } from 'react-icons/fa';
 
 const GameSession = () => {
     const { gameId } = useParams<{ gameId: string }>();
@@ -70,16 +71,17 @@ const GameSession = () => {
         }
     };
 
-    if (loading && !game) return <div className={styles.gameSessionContainer}><Navbar /><p>Loading game session…</p></div>;
-    if (!game) return <div className={styles.gameSessionContainer}><Navbar /><p role="alert">{error || 'Game session not found.'}</p></div>;
+    if (loading && !game) return <div className={styles.gameSessionContainer}><Navbar username={currentUsername} /><p>Loading game session…</p></div>;
+    if (!game) return <div className={styles.gameSessionContainer}><Navbar username={currentUsername} /><p role="alert">{error || 'Game session not found.'}</p></div>;
 
     return (
         <div className={styles.gameSessionContainer}>
-            <Navbar />
+            <Navbar username={currentUsername} />
             <div className={styles.gameContent}>
-                <h2>Game Session {game.id}</h2>
+                <header className={styles.sessionHeader}><span>Matched duel</span><h1>Choose your champion</h1>
+                    <p>Each hero has a distinct path to victory. Your opponent cannot choose the same hero.</p></header>
                 <div className={styles.players}>
-                    <h3>Players ({game.users.length}/2)</h3>
+                    <h2>Players ({game.users.length}/2)</h2>
                     <ul className={styles.playerList}>
                         {game.users.map((username) => {
                             const selected = game.heroes.find((hero) => hero.id === game.selectedHeroes[username]);
@@ -92,22 +94,20 @@ const GameSession = () => {
                     {game.users.length < 2 && <p>Waiting for another player to join…</p>}
                 </div>
                 <div className={styles.heroes}>
-                    <h3>Choose your hero</h3>
+                    <h2>Hero roster</h2>
                     <div className={styles.heroList}>
                         {game.heroes.map((hero) => {
                             const selectedBy = Object.entries(game.selectedHeroes).find(([, id]) => id === hero.id)?.[0];
                             const unavailable = Boolean(selectedBy && selectedBy !== currentUsername);
-                            return <button type="button" key={hero.id}
+                            return <button type="button" key={hero.id} aria-pressed={Boolean(selectedBy)}
                                            className={`${styles.heroCard} ${selectedBy ? styles.selectedHero : ''}`}
                                            onClick={() => void handleHeroSelect(hero)} disabled={unavailable || selecting}>
                                 <img src={`/assets/images/${hero.imageUrl}`} alt={hero.name} className={styles.heroImage} />
-                                <div className={styles.heroBackground}></div>
                                 <div className={styles.heroStats}>
-                                    <p><strong>{hero.name}</strong></p>
-                                    <p>HP: {hero.hp}/{hero.maxHp}</p><p>Mana: {hero.mana}/{hero.maxMana}</p>
-                                    <p>Attack: {hero.attack}</p><p>Defense: {hero.defense}</p>
-                                    <p>Attack Damage: {hero.attackDamage}</p><p>Attack Speed: {hero.attackSpeed}</p>
-                                    <p>Main Element: {hero.mainElement}</p>
+                                    <span className={styles.heroRole}>{hero.role}</span><strong>{hero.name}</strong>
+                                    <p>{hero.description}</p>
+                                    <div className={styles.heroStatGrid}><span><FaHeart /> {hero.maxHp}</span><span><FaBolt /> {hero.attack + hero.attackDamage}</span>
+                                        <span><FaShieldAlt /> {hero.defense}</span><span><FaTachometerAlt /> {hero.attackSpeed}</span></div>
                                     {unavailable && <p>Selected by {selectedBy}</p>}
                                 </div>
                             </button>;

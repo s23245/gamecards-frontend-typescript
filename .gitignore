@@ -43,3 +43,10 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
+
+# Private local configuration
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example

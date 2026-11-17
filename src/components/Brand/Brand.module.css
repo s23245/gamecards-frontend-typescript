@@ -1,0 +1,2 @@
+.crest { display: block; width: 100%; height: auto; }
+.banner { display: block; width: clamp(108px, 12vw, 155px); height: auto; }

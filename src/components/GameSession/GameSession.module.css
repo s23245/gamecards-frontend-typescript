@@ -1,193 +1,213 @@
 .gameSessionContainer {
-    width: 100vw;
-    background-color: #f5f5f5;
+    min-width: 320px;
     min-height: 100vh;
-    font-family: Cinzel;
+    background:
+        linear-gradient(rgba(16, 18, 16, 0.78), rgba(16, 18, 16, 0.92)),
+        url('/assets/images/gothic/citadel.webp') center / cover fixed;
+    color: var(--gc-paper);
 }
-/* Player list styles */
+
+.gameContent {
+    width: min(1500px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 42px 0 48px;
+}
+
+.sessionHeader {
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+.sessionHeader > span,
+.heroRole {
+    color: var(--gc-gold);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.sessionHeader h1 {
+    margin: 3px 0 6px;
+    font: 600 34px Georgia, serif;
+}
+
+.sessionHeader p { margin: 0; color: var(--gc-muted); }
+
+.players {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 10px 14px;
+    border: 1px solid var(--gc-line);
+    background: rgba(20, 22, 19, 0.92);
+}
+
+.players h2,
+.heroes h2 {
+    margin: 0;
+    font: 600 18px Georgia, serif;
+}
+
 .playerList {
-    list-style: none;
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .playerItem {
     display: flex;
     align-items: center;
-    margin-bottom: 10px;
+    gap: 10px;
+    padding: 6px 9px;
+    background: rgba(176,138,87,0.08);
 }
 
-.playerName {
-    font-weight: bold;
-    margin-right: 10px;
+.playerName { font-weight: 700; }
+.heroSelected { color: #8fd19b; font-size: 12px; }
+.checkmark { margin-right: 5px; }
+
+.heroes { display: grid; gap: 12px; }
+
+.heroList {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
 }
 
-.heroSelected {
-    display: flex;
-    align-items: center;
-    color: #28a745; /* Green color */
-}
-
-.checkmark {
-    margin-right: 5px;
-    color: #28a745;
-}
-.gameContent {
-    max-width: 1000px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.players {
-    margin-bottom: 30px;
-}
-
-.players h3 {
-    margin-bottom: 15px;
-    font-size: 26px;
-    color: rgb(145, 97, 47);
-
-}
-
-.players p {
-    font-size: 18px;
-    margin: 5px 0;
-    color: #555;
-}
-.heroes
-{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-sizing: border-box;
-    position: relative;
-    flex-direction: column;
-}
-.heroes h3
-{
-    color:rgb(84, 154, 159);
-    border-bottom: 2px solid rgb(159, 126, 103);
-    border-radius: 5px;
-}
-.heroList
-{
-    width: 100%;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    box-sizing: border-box;
-    position: relative;
-
-}
 .heroCard {
     position: relative;
-    width: 30%;
-    height: 400px;
-    border-radius: 3%;
+    min-height: 420px;
     overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.3s;
-    background-image: url('/assets/images/background/dirty_old_shirt.png');
-    background-size: cover;
+    border: 1px solid var(--gc-line);
+    border-radius: 1px;
+    padding: 0;
+    background: linear-gradient(135deg, #34352c, #141b1c 55%);
+    color: var(--gc-paper);
+    text-align: left;
+    transition: transform 160ms ease, border-color 160ms ease;
 }
 
-.heroCard:hover {
-    transform: scale(1.05);
+.heroCard:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--gc-gold);
 }
 
-.heroImage
-{
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 70%;
-    z-index: 1;
+.heroCard:active:not(:disabled) { transform: translateY(1px); }
+
+.heroCard:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
-.heroBackground {
-    position: absolute;
-    top: 0;
-    left: 35%;
-    width: 30%;
-    height: 100%;
-    background-image: url('/assets/images/background/card_back1.png');
-    background-size: cover;
-    z-index: 0;
+.heroCard:disabled { cursor: not-allowed; filter: saturate(0.3); opacity: 0.58; }
 
+.heroImage {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    object-position: center bottom;
+    background: radial-gradient(ellipse at 50% 100%, rgba(90,169,164,0.18), transparent 62%);
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));
 }
 
 .heroStats {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    font-family: 'Cinzel', sans-serif; /* Use a decorative fantasy font here */
-    font-weight: bold;
-    color: rgb(145, 97, 47);
-    text-align: center;
-    font-size: 14px;
-    background: rgba(255, 255, 255, 0.85);
-    z-index: 2;
-}
-
-.heroStats p {
-    margin: 5px 0;
-    font-size: 12px;
+    min-height: 135px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-top: 1px solid var(--gc-bronze);
 }
 
 .heroStats strong {
     display: block;
-    font-size: 16px;
-    color: rgb(25, 25, 23);
-    margin-bottom: 5px;
+    margin: 1px 0 3px;
+    font: 600 20px Georgia, serif;
+}
+
+.heroStats p {
+    min-height: 74px;
+    margin: 0 0 7px;
+    color: var(--gc-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.heroStatGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.heroStatGrid span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    background: rgba(176,138,87,0.08);
+    font-size: 11px;
+}
+
+.selectedHero {
+    border-color: var(--gc-gold);
+    box-shadow: 0 0 0 2px rgba(215,182,94,0.25);
 }
 
 .selectedHero::after {
     content: 'Selected';
     position: absolute;
-    top:5px;
-    right: 5px;
-    background-color: rgb(253, 239, 192);
-    font-weight: bold;
-    color: rgb(145, 97, 47);
-    padding: 10px;
-    border-radius: 7%;
-}
-
-.selectedHero {
-    border-color: #007bff;
-}
-
-.duelControl {
-    text-align: center;
-    margin-top: 30px;
-}
-
-.duelControl button {
-    padding: 12px 24px;
-    font-size: 18px;
-    cursor: pointer;
-    background-color: rgb(159, 126, 103);
-    border: none;
-    color: rgb(253, 239, 192);
-    border-radius: 5px;
-    transition: background-color 0.2s;
-}
-
-.duelControl button:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-}
-
-.duelControl button:not(:disabled):hover {
-    background-color: rgb(145, 97, 47);
+    top: 8px;
+    right: 8px;
+    padding: 5px 7px;
+    background: var(--gc-gold);
+    color: #211f19;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
 }
 
 .errorMessage {
-    color: red;
-    text-align: center;
-    margin-top: 20px;
+    margin-top: 14px;
+    padding: 10px;
+    border-left: 3px solid #d86555;
+    background: rgba(87,24,21,0.9);
+    color: #fff4ed;
 }
+
+@media (max-width: 1100px) {
+    .heroList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .players { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 560px) {
+    .heroList { grid-template-columns: 1fr; }
+    .playerList { flex-direction: column; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroCard { transition: none; }
+}
+
+
+.sessionHeader { max-width: none; text-align: center; margin-bottom: 32px; }
+.sessionHeader > span { letter-spacing: .24em; }
+.sessionHeader h1 { font-size: clamp(30px, 3vw, 44px); margin: 12px 0; color: #e3cea8; }
+.sessionHeader p { font-size: 14px; }
+.players { padding: 18px 22px; margin-bottom: 30px; box-shadow: inset 0 0 0 4px #101617, inset 0 0 0 5px #3b3b30; }
+.playerItem { border-left: 2px solid #8a7651; padding: 10px 14px; flex-wrap: wrap; }
+.players > p { margin: 0; color: var(--gc-muted); font-size: 13px; }
+.heroes > h2 { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gc-gold); margin-bottom: 6px; }
+.heroCard { box-shadow: inset 0 0 0 4px #141919, inset 0 0 0 5px #3e4034, 0 12px 25px #0005; }
+.heroStats { padding: 16px 14px 18px; }
+.heroStats strong { margin: 8px 0; font-size: 23px; }
+.heroRole { font-size: 9px; letter-spacing: .1em; }
+.heroStatGrid { grid-template-columns: repeat(2, 1fr); }
+.heroStatGrid span { padding: 7px; color: #cdbb99; }
+.selectedHero { box-shadow: 0 0 0 2px #b08a57, inset 0 0 0 5px #413c2c; }
+@media (max-width: 1300px) { .heroList { grid-template-columns: repeat(3, minmax(0, 1fr)); } .heroCard { min-height: 390px; } .heroStats p { min-height: 40px; } }
+@media (max-width: 700px) { .heroList { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gameContent { width: calc(100% - 32px); padding-top: 28px; } .heroStats p { min-height: 74px; } .heroImage { height: 180px; } }
+@media (max-width: 460px) { .heroList { grid-template-columns: 1fr; } .heroStats p { min-height: 0; } .heroImage { height: 220px; } }

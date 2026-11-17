@@ -1,49 +1,13 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import styles from '/src/components/Navbar/Navbar.module.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import { Link } from 'react-router-dom';
+import Brand from '../Brand/Brand';
+import styles from './Navbar.module.css';
 
-const Navbar: React.FC = () => {
-    const navigate = useNavigate();
-
-    return (
-        <nav className={`navbar navbar-expand-lg ${styles.navbar}`}>
-            <div className="container-fluid">
-                <a className="navbar-brand" onClick={() => navigate('/home')} style={{ cursor: 'pointer' }}>
-                    <img
-                        src="/assets/images/gamecards_logo_2_copy.png"
-                        alt="GameCards Logo"
-                        className={styles.navbarLogo}
-                    />
-                </a>
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-                <div className="collapse navbar-collapse" id="navbarNav">
-                    <ul className="navbar-nav ms-auto">
-                        <li className="nav-item">
-                            <a
-                                className={`nav-link ${styles.navLink}`}
-                                onClick={() => navigate('/account')}
-                                style={{ cursor: 'pointer' }}
-                            >
-                                Account
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    );
-};
-
-export default Navbar;
+export default function Navbar({ username }: { username?: string | null }) {
+    return <nav className={styles.navbar} aria-label="Main navigation">
+        <Link to="/home" className={styles.brandLink} aria-label="GameCards home"><Brand compact /></Link>
+        <div className={styles.account}>
+            {username && <span className={styles.username} title={username}>{username}</span>}
+            <Link to="/account" className={styles.navLink}>Account</Link>
+        </div>
+    </nav>;
+}

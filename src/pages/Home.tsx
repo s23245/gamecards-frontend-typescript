@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Brand from '../components/Brand/Brand';
 import Navbar from '../components/Navbar/Navbar';
 import { useNavigate } from 'react-router-dom';
 import styles from '../styles/Home.module.css';
@@ -36,15 +37,14 @@ const Home = () => {
 
     return (
         <div className={styles.homeContainer}>
-            <Navbar />
-            <div className={styles.homeContent}>
-                <h1 className={styles.homeTitle}>Welcome to GameCards{username ? `, ${username}` : ''}</h1>
-                <p className={styles.homeDescription}>Challenge another player, choose your hero, and build power with cards between duels.</p>
-                <button onClick={handleSearchGame} className={`btn btn-primary ${styles.searchButton}`} disabled={searching || !username}>
+            <Navbar username={username} />
+            <main className={styles.homeContent}>
+                <h1 className={styles.homeTitle}><Brand /></h1>
+                <button onClick={handleSearchGame} className={styles.searchButton} disabled={searching || !username}>
                     {searching ? 'Searching…' : 'Find Game'}
                 </button>
                 {message && <p role="status" className={styles.searchMessage}>{message}</p>}
-            </div>
+            </main>
         </div>
     );
 };

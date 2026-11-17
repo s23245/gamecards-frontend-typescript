@@ -44,7 +44,7 @@ const Account = () => {
 
     return (
         <div className={styles.accountContainer}>
-            <Navbar />
+            <Navbar username={user?.username} />
             <div className={styles.accountContent}>
                 <h2>Account Information</h2>
                 {user ? <>

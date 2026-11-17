@@ -1,0 +1,42 @@
+.frame {
+  position: relative;
+  border: 1px solid var(--gc-line);
+  background: linear-gradient(135deg, rgba(53, 48, 37, .35), transparent 48%), var(--gc-panel);
+  box-shadow: inset 0 0 0 4px #101617, inset 0 0 0 5px #3c3b31, 0 18px 60px #0008;
+}
+.primaryButton {
+  min-height: 48px; padding: 12px 28px; border: 1px solid var(--gc-bronze); border-radius: 1px;
+  background: var(--gc-action); color: #f2e2c4;
+  box-shadow: inset 0 0 0 3px #3b1c1c, inset 0 0 0 4px #955e40, 0 5px 18px #0005;
+  font: 600 17px var(--gc-heading); letter-spacing: .04em;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.primaryButton:hover:not(:disabled) { background: var(--gc-action-hover); color: #fff2da; border-color: var(--gc-gold); }
+.primaryButton:active:not(:disabled) { transform: translateY(1px); }
+.primaryButton:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.primaryButton:disabled { background: var(--gc-action-disabled); color: #c0ad92; opacity: .68; }
+.authPage {
+  min-height: 100vh; padding: 100px 7vw 60px; display: flex; align-items: center; justify-content: center; gap: clamp(40px, 9vw, 180px);
+  background: linear-gradient(90deg, #0e1414b8, #0e141430 60%, #0e141466), url('/assets/images/gothic/gamecards-home-background.png') center / cover fixed;
+}
+.authHeader { position: absolute; inset: 0 0 auto; min-height: 76px; display: flex; align-items: center; padding: 8px clamp(14px, 3vw, 32px); border-bottom: 1px solid #7b674442; background: linear-gradient(#171d1df5, #101617ed); }
+.authIntro { width: min(440px, 40%); text-shadow: 0 2px 16px #000; }
+.authIntro h1 { margin: 32px 0 18px; font-size: clamp(36px, 4vw, 62px); line-height: 1.12; color: #ead7b4; }
+.authIntro p { max-width: 340px; font-size: 16px; line-height: 1.8; color: #c8c4b8; }
+.authPanel { composes: frame; width: 440px; padding: 40px; flex-shrink: 0; }
+.authPanel h2 { margin: 8px 0 28px; font-size: 32px; text-align: center; color: var(--gc-paper); }
+.authPanel :global(.form-label) { color: #c6b997; font-size: 13px; letter-spacing: .03em; }
+.authPanel :global(.form-control) { min-height: 46px; border: 1px solid #5c5545; border-radius: 0; background: #0d1314; color: #f1e5cf; padding: 11px 13px; font-size: 14px; box-shadow: inset 0 2px 8px #0004; }
+.authPanel :global(.form-control)::placeholder { color: #a6a498; }
+.authPanel :global(.form-control):focus { border-color: var(--gc-gold); box-shadow: 0 0 0 2px #b08a5729; }
+
+.authPanel :global(.text-danger) { color: #f0a49a !important; }
+.authPanel > p:last-child { margin-bottom: 0; font-size: 13px; line-height: 1.7; color: var(--gc-muted); }
+.formEyebrow { text-align: center; color: var(--gc-gold); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
+@media (max-width: 850px) {
+  .authPage { flex-direction: column; gap: 24px; padding: 86px 20px 40px; background-attachment: scroll; }
+  .authIntro { width: min(440px, 100%); text-align: center; }
+  .authIntro h1 { font-size: 30px; margin: 16px 0 0; }
+  .authIntro > p { display: none; }
+  .authPanel { width: min(440px, 100%); padding: 30px 24px; }
+}

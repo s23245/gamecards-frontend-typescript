@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+ <defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#777970"/><stop offset=".18" stop-color="#363c39"/><stop offset=".47" stop-color="#171f20"/><stop offset=".72" stop-color="#515650"/><stop offset="1" stop-color="#171c1d"/></linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#d6c29a"/><stop offset=".32" stop-color="#897452"/><stop offset=".58" stop-color="#554832"/><stop offset=".8" stop-color="#a18a60"/><stop offset="1" stop-color="#3b3429"/></linearGradient>
+  <radialGradient id="rivet"><stop stop-color="#c7bb9d"/><stop offset=".38" stop-color="#928670"/><stop offset=".72" stop-color="#4a4b42"/><stop offset="1" stop-color="#111a1b"/></radialGradient>
+  <g id="corner">
+   <path d="M3 36V14L14 3H41L37 11H21L11 21V37Z" fill="url(#bronze)" stroke="#211f1a" stroke-width="2"/>
+   <path d="M6 31V16L16 6H34" stroke="#d3c7a7" stroke-opacity=".6"/>
+   <path d="M18 16L31 17L39 25L34 30L25 24L23 36L17 34Z" fill="url(#steel)" stroke="#9e9276" stroke-width="1.4"/>
+   <path d="M24 19L31 22L29 26M21 27L20 32" stroke="#b5a27c" stroke-opacity=".8"/>
+   <circle cx="14" cy="14" r="5.5" fill="url(#rivet)" stroke="#171d1b" stroke-width="1.5"/>
+   <path d="M11 13L16 12" stroke="#dad0b7" stroke-opacity=".55"/>
+   <path d="M7 39L11 43M41 8L45 11" stroke="#131b1c"/>
+  </g>
+ </defs>
+ <!-- Nine-slice: ornaments stay in the four 48px corners; straight rails stretch. -->
+ <path d="M14 2H146L158 14V146L146 158H14L2 146V14Z M24 24V136H136V24Z" fill="#091112" fill-rule="evenodd"/>
+ <path d="M15 5H145L155 15V145L145 155H15L5 145V15Z M23 23V137H137V23Z" fill="url(#steel)" fill-rule="evenodd" stroke="#8b8a77" stroke-width="1.4"/>
+ <path d="M24 12H136M12 24V136M24 148H136M148 24V136" stroke="#a9a18a" stroke-opacity=".52"/>
+ <path d="M24 16H136M16 24V136M24 144H136M144 24V136" stroke="#070f11" stroke-width="3"/>
+ <path d="M25 21H135V139H25Z" stroke="#c0a66e" stroke-opacity=".7" stroke-width="1.5"/>
+ <path d="M29 25H131M25 29V131" stroke="#080e0f" stroke-width="3"/>
+ <use href="#corner"/><use href="#corner" transform="translate(160 0) scale(-1 1)"/>
+ <use href="#corner" transform="translate(0 160) scale(1 -1)"/><use href="#corner" transform="translate(160 160) scale(-1 -1)"/>
+</svg>
